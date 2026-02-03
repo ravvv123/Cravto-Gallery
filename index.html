@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservasi | Cravto Art Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #c5a059; /* Goldish accent */
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+        }
+
+        .header p {
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>CRAVTO</h1>
+        <p>ART GALLERY RESERVATION</p>
+    </div>
+
+    <form id="reservationForm">
+        <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" name="name" placeholder="Contoh: Andi Pratama" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Alamat Email</label>
+            <input type="email" id="email" name="email" placeholder="andi@email.com" required>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="date">Tanggal Kunjungan</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Sesi Waktu</label>
+                <select id="time" name="time" required>
+                    <option value="">Pilih Sesi</option>
+                    <option value="10:00 - 12:00">Pagi (10:00 - 12:00)</option>
+                    <option value="13:00 - 15:00">Siang (13:00 - 15:00)</option>
+                    <option value="16:00 - 18:00">Sore (16:00 - 18:00)</option>
+                    <option value="19:00 - 21:00">Malam (19:00 - 21:00)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="guests">Jumlah Pengunjung</label>
+            <input type="number" id="guests" name="guests" min="1" max="5" value="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Catatan Khusus (Opsional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Informasi tambahan..."></textarea>
+        </div>
+
+        <button type="submit">Konfirmasi Reservasi</button>
+    </form>
+
+    <div class="footer-note">
+        &copy; 2026 Cravto Art Gallery. Seluruh hak cipta dilindungi.
+    </div>
+</div>
+
+<script>
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Simulasi pengiriman data
+        const name = document.getElementById('name').value;
+        alert('Terima kasih, ' + name + '! Reservasi Anda di Cravto Art Gallery telah kami terima. Kami akan mengirimkan tiket melalui email.');
+        
+        // Reset form
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
